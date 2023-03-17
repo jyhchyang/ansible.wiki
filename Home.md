@@ -27,14 +27,16 @@ ansible 2.10.8
 sudo nano /etc/ansible/hosts
 ```
 
-`Sample Ansible hosts file:`
-`[servers]`
-`server ansible_host=192.168.1.122`
-`server2 ansible_host=192.168.1.123`
-`server3 ansible_host=192.168.1.124`
+Sample Ansible hosts file:
+```
+[servers]
+server ansible_host=192.168.1.122
+server2 ansible_host=192.168.1.123
+server3 ansible_host=192.168.1.124
 
-`[all:vars]`
-`ansible_python_interpreter=/usr/bin/python3`
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3
+```
 
 This parameter makes sure the remote server uses the /usr/bin/python3 Python 3 executable
 
