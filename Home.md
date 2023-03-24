@@ -30,9 +30,9 @@ sudo nano /etc/ansible/hosts
 Sample Ansible hosts file:
 ```
 [servers]
-server ansible_host=192.168.1.122
-server2 ansible_host=192.168.1.123
-server3 ansible_host=192.168.1.124
+server ansible_host=192.168.1.125
+server2 ansible_host=192.168.1.126
+server3 ansible_host=192.168.1.127
 
 [all:vars]
 ansible_python_interpreter=/usr/bin/python3
@@ -48,15 +48,15 @@ all:
     servers:
       hosts:
         server1:
-          ansible_host: 192.168.1.121
+          ansible_host: 192.168.1.125
           ansible_python_interpreter: /usr/bin/python3
         server2:
-          ansible_host: 192.168.1.122
+          ansible_host: 192.168.1.126
           ansible_python_interpreter: /usr/bin/python3
         server3:
-          ansible_host: 192.168.1.123
+          ansible_host: 192.168.1.127
           ansible_python_interpreter: /usr/bin/python3
-    ungrouped: {} 
+    ungrouped: {}
 ```
 
 
