@@ -1,5 +1,3 @@
-# Use a ubuntu VM as the Ansible Control Node 
-
 1. Create a Ubuntu 22.04 LTS VM as the Ansible Control Node
 
 2. Install Ansible
