@@ -55,13 +55,15 @@ all:
     ungrouped: {}
 ```
 
-6. Generate a SSH key for the managed node
+6. Setup managed nodes using [Alpine Linux VM](https://github.com/jyhchyang/ansible/wiki/Setting-up-Ansible-Managed-Node-using-Alpine-Linux) 
+
+7. Generate a SSH key for the managed node
 ```
 $ ssh-keygen -t ed25519
 
 ```
 
-7. Transfer the SSH key to each of managed node (i.e. server1, server2, server3)
+8. Transfer the SSH key to each of managed node (i.e. server1, server2, server3)
 ```
 ssh-copy-id -i ~/.ssh/id_ed25519.pub root@[IP of the managed node]
 ```
@@ -79,7 +81,7 @@ Now try logging into the machine, with:   "ssh 'root@192.168.1.125'"
 and check to make sure that only the key(s) you wanted were added.
 ```
 
-
+We are ready to use Ansible to managed our Alpine Linux Nodes.
 
 
 
