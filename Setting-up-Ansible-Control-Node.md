@@ -18,7 +18,33 @@ ansible 2.10.8
   python version = 3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]
 ```
 
-4. Setup the Inventory file
+4. Setup managed nodes using [Alpine Linux VM](https://github.com/jyhchyang/ansible/wiki/Setting-up-Ansible-Managed-Node-using-Alpine-Linux) 
+
+5. Generate a SSH key for the managed node
+```
+$ ssh-keygen -t ed25519
+
+```
+
+6. Transfer the SSH key to each of managed node (i.e. server1, server2, server3)
+```
+ssh-copy-id -i ~/.ssh/id_ed25519.pub root@[IP of the managed node]
+```
+For example:
+```
+$ ssh-copy-id -i ~/.ssh/id_ed25519.pub root@192.168.1.125
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/chanjc/.ssh/id_ed25519.pub"
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+root@192.168.1.125's password: 
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with:   "ssh 'root@192.168.1.125'"
+and check to make sure that only the key(s) you wanted were added.
+```
+
+7. Setup the Inventory file
 ```
 sudo nano /etc/ansible/hosts
 ```
@@ -36,7 +62,7 @@ ansible_python_interpreter=/usr/bin/python3
 
 This parameter makes sure the remote server uses the /usr/bin/python3 Python 3 executable
 
-5. Verify your inventory
+8. Verify your inventory
 ```
 $ ansible-inventory --list -y
 all:
@@ -53,32 +79,6 @@ all:
           ansible_host: 192.168.1.127
           ansible_python_interpreter: /usr/bin/python3
     ungrouped: {}
-```
-
-6. Setup managed nodes using [Alpine Linux VM](https://github.com/jyhchyang/ansible/wiki/Setting-up-Ansible-Managed-Node-using-Alpine-Linux) 
-
-7. Generate a SSH key for the managed node
-```
-$ ssh-keygen -t ed25519
-
-```
-
-8. Transfer the SSH key to each of managed node (i.e. server1, server2, server3)
-```
-ssh-copy-id -i ~/.ssh/id_ed25519.pub root@[IP of the managed node]
-```
-For example:
-```
-$ ssh-copy-id -i ~/.ssh/id_ed25519.pub root@192.168.1.125
-/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/chanjc/.ssh/id_ed25519.pub"
-/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
-/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
-root@192.168.1.125's password: 
-
-Number of key(s) added: 1
-
-Now try logging into the machine, with:   "ssh 'root@192.168.1.125'"
-and check to make sure that only the key(s) you wanted were added.
 ```
 
 We are ready to use Ansible to managed our Alpine Linux Nodes.
